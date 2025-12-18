@@ -1,0 +1,83 @@
+{
+  "name": "claude-usage",
+  "displayName": "Claude Usage",
+  "description": "Display your Claude AI account's rate limit usage in real-time",
+  "version": "1.0.4",
+  "publisher": "claude-usage",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "claude-usage.showUsage",
+        "title": "Claude Usage: Show Usage Panel"
+      },
+      {
+        "command": "claude-usage.refresh",
+        "title": "Claude Usage: Refresh"
+      },
+      {
+        "command": "claude-usage.setSessionKey",
+        "title": "Claude Usage: Set Session Key"
+      },
+      {
+        "command": "claude-usage.clearSessionKey",
+        "title": "Claude Usage: Clear Session Key"
+      }
+    ],
+    "configuration": {
+      "title": "Claude Usage",
+      "properties": {
+        "claude-usage.refreshInterval": {
+          "type": "number",
+          "default": 60,
+          "minimum": 30,
+          "description": "Refresh interval in seconds"
+        },
+        "claude-usage.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show usage in status bar"
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "claude-usage",
+          "title": "Claude Usage",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "claude-usage": [
+        {
+          "type": "webview",
+          "id": "claude-usage.usageView",
+          "name": "Usage"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.7.1",
+    "typescript": "^5.3.0"
+  }
+}
